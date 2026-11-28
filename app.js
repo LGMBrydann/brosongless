@@ -2,7 +2,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const LEN = [1, 2, 4, 7, 11, 16];
   const MAX = LEN.length;
-  const KEY = { custom: 'cs_custom', stats: 'cs_stats', daily: 'cs_daily' };
+  const KEY = { custom: 'cs_custom', stats: 'cs_stats', daily: 'cs_daily', filter: 'cs_filter' };
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -144,8 +144,11 @@
       const saved = store.get(KEY.daily, null);
       if (saved && saved.date === today() && saved.key === keyOf(song)) { guesses = saved.guesses; done = saved.done; won = saved.won; }
     } else {
+      const off = disabledArtists();
+      const allowed = list.filter(s => !off.has(s.artist));
+      if (!allowed.length) { toast('No songs match your artist filter'); openSettings(); return; }
       const last = sessionStorage.getItem('cs_last');
-      const opts = list.length > 1 ? list.filter(s => keyOf(s) !== last) : list;
+      const opts = allowed.length > 1 ? allowed.filter(s => keyOf(s) !== last) : allowed;
       song = opts[Math.floor(Math.random() * opts.length)];
       sessionStorage.setItem('cs_last', keyOf(song));
     }
@@ -261,6 +264,29 @@
   function markAc() { [...$('#suggest').children].forEach((li, i) => li.classList.toggle('act', i === acIndex)); }
   function choose(i) { const s = acItems[i]; if (!s) return; $('#guessInput').value = s.title; G.pick = s; closeSuggest(); $('#guessInput').focus(); }
 
+  /* ---------------- settings (endless artist filter) ---------------- */
+  const disabledArtists = () => new Set(store.get(KEY.filter, []));
+  function saveFilter() {
+    const off = [...document.querySelectorAll('#artistFilter input')].filter(i => !i.checked).map(i => i.value);
+    store.set(KEY.filter, off);
+    $('#filterErr').textContent = off.length >= window.ARTISTS.length ? 'Pick at least one artist.' : '';
+  }
+  function openSettings() {
+    const off = disabledArtists(); const counts = {};
+    playable().forEach(s => { counts[s.artist] = (counts[s.artist] || 0) + 1; });
+    const box = $('#artistFilter'); box.innerHTML = '';
+    window.ARTISTS.forEach(a => {
+      const label = document.createElement('label'); label.className = 'fopt';
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = a; cb.checked = !off.has(a);
+      cb.addEventListener('change', saveFilter);
+      const name = document.createElement('span'); name.textContent = a;
+      const n = document.createElement('small'); n.textContent = (counts[a] || 0) + ' songs';
+      label.append(cb, name, n); box.appendChild(label);
+    });
+    $('#filterErr').textContent = ''; openModal('settingsModal');
+  }
+  function setAllFilter(on) { document.querySelectorAll('#artistFilter input').forEach(i => { i.checked = on; }); saveFilter(); }
+
   /* ---------------- add songs ---------------- */
   function openAdd() {
     const opts = window.ARTISTS.map(a => `<option>${a.replace(/</g, '&lt;')}</option>`).join('');
@@ -342,7 +368,12 @@
     $('#playDaily').onclick = () => startGame('daily');
     $('#playEndless').onclick = () => startGame('endless');
     $('#logoBtn').onclick = () => { Audio.stop(); closeModals(); show('home'); meta(); };
-    $('#statsBtn').onclick = openStats; $('#addBtn').onclick = openAdd;
+    $('#statsBtn').onclick = openStats; $('#addBtn').onclick = openAdd; $('#settingsBtn').onclick = openSettings;
+    $('#selAll').onclick = () => setAllFilter(true); $('#selNone').onclick = () => setAllFilter(false);
+    $('#filterDone').onclick = () => {
+      if (![...document.querySelectorAll('#artistFilter input')].some(i => i.checked)) { $('#filterErr').textContent = 'Pick at least one artist.'; return; }
+      closeModals(); toast('Endless filter saved');
+    };
     document.querySelectorAll('[data-close]').forEach(b => (b.onclick = closeModals));
     document.querySelectorAll('.modal').forEach(m => m.addEventListener('mousedown', e => { if (e.target === m && m.id !== 'resultModal') m.hidden = true; }));
 
