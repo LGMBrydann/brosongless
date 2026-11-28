@@ -20,6 +20,7 @@
     <span class="logo-text"><em id="crewName">The Crew</em> <strong>Songless</strong></span>
   </button>
   <nav>
+    <button class="chip" id="settingsBtn">Settings</button>
     <button class="chip" id="statsBtn">Stats</button>
     <button class="chip" id="addBtn">Add songs</button>
   </nav>
@@ -108,6 +109,25 @@
       <button class="btn alt" id="againBtn">Play again</button>
     </div>
     <p class="meta" id="nextDaily"></p>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="card wide">
+    <button class="x" data-close>✕</button>
+    <h2>Settings</h2>
+    <h3>Endless mode artists</h3>
+    <p class="meta left">Pick whose songs can show up in Endless. The daily song isn't affected.</p>
+    <div class="filter-actions">
+      <button class="chip" id="selAll" type="button">Select all</button>
+      <button class="chip" id="selNone" type="button">Clear</button>
+    </div>
+    <div class="filter-list" id="artistFilter"></div>
+    <p class="err" id="filterErr"></p>
+    <div class="res-actions">
+      <button class="btn" id="filterDone" type="button">Done</button>
+    </div>
   </div>
 </div>
 
