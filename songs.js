@@ -23,7 +23,9 @@ window.ARTISTS = [
   "Rollerblade647",
   "stronkbonk_",
   "Normal Person Be Like",
-  "785guess"
+  "785guess",
+  "ridgeman5",
+  "Reehan144p"
 ];
 
 /* YouTube channel IDs, used by the "Import uploads" button in the Add songs panel */
@@ -107,5 +109,4 @@ window.SONGS = [
 { title: "PETERMAN", artist: "785guess", url: "youtube.com./watch?v=q7CSQb6xlBs", start: 0 },
 { title: "The One Time", artist: "785guess", url: "youtube.com./watch?v=e06VrZPibog&pp=0gcJCUYIAYcqIYzv", start: 0 },
 { title: "Lamp", artist: "785guess", url: "youtube.com./watch?v=LTNIf6fxapY", start: 0 }
-    
 ];
