@@ -1,3 +1,19 @@
+/* ---- safety net: show errors on the page instead of failing silently ---- */
+function showSiteError(msg) {
+  let bar = document.getElementById('errBar');
+  if (!bar) {
+    bar = document.createElement('div'); bar.id = 'errBar';
+    bar.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;padding:8px 12px;background:#b3123a;color:#fff;font:700 13px monospace';
+    document.body.appendChild(bar);
+  }
+  bar.textContent = msg;
+}
+window.addEventListener('error', e => showSiteError('Site error: ' + e.message + ' (' + String(e.filename || '').split('/').pop() + ':' + e.lineno + ')'));
+const songsFileOk = !!window.SONGS;
+window.CONFIG = window.CONFIG || { name: 'Broooo', tagline: 'Guess the track from the tiniest snippet.' };
+window.ARTISTS = window.ARTISTS || []; window.SONGS = window.SONGS || []; window.CHANNELS = window.CHANNELS || {};
+if (!songsFileOk) showSiteError('songs.js has an error (usually a missing comma or quote). Open the browser console (F12) to see the line.');
+
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const LEN = [1, 2, 4, 7, 11, 16];
