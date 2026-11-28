@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Songless</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<div class="grain"></div>
+
+<header class="top">
+  <button class="logo" id="logoBtn" aria-label="Home">
+    <span class="logo-wave"><b></b><b></b><b></b><b></b><b></b></span>
+    <span class="logo-text"><em id="crewName">The Crew</em> <strong>Songless</strong></span>
+  </button>
+  <nav>
+    <button class="chip" id="statsBtn">Stats</button>
+    <button class="chip" id="addBtn">Add songs</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="screen show" id="home">
+    <div class="mascot" id="mascot">
+      <svg viewBox="0 0 200 190" aria-hidden="true">
+        <defs>
+          <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff4f9a"/><stop offset="1" stop-color="#ff9a3c"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="100" cy="178" rx="52" ry="8" fill="#000" opacity=".25" class="shadow"/>
+        <path d="M100 18c44 0 78 32 78 74 0 42-30 70-78 70S22 134 22 92c0-42 34-74 78-74z" fill="url(#mg)" stroke="#1a0a2e" stroke-width="5"/>
+        <path d="M34 88a66 66 0 0 1 132 0" fill="none" stroke="#1a0a2e" stroke-width="9" stroke-linecap="round"/>
+        <rect x="14" y="80" width="26" height="46" rx="12" fill="#c8ff5a" stroke="#1a0a2e" stroke-width="5"/>
+        <rect x="160" y="80" width="26" height="46" rx="12" fill="#c8ff5a" stroke="#1a0a2e" stroke-width="5"/>
+        <g class="eyes"><ellipse cx="78" cy="96" rx="9" ry="12" fill="#1a0a2e"/><ellipse cx="122" cy="96" rx="9" ry="12" fill="#1a0a2e"/>
+          <circle cx="81" cy="91" r="3" fill="#fff"/><circle cx="125" cy="91" r="3" fill="#fff"/></g>
+        <path d="M80 126q20 20 40 0" fill="#1a0a2e" stroke="#1a0a2e" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1 class="hero">Name that <span class="grad">tune</span>.</h1>
+    <p class="sub" id="tagline">Guess the track from the tiniest snippet.</p>
+    <div class="home-btns">
+      <button class="btn big" id="playDaily">Today's song</button>
+      <button class="btn big alt" id="playEndless">Endless mode</button>
+    </div>
+    <p class="meta" id="poolMeta"></p>
+    <div class="artist-cloud" id="artistCloud"></div>
+  </section>
+
+  <!-- GAME -->
+  <section class="screen" id="game">
+    <div class="game-head">
+      <span class="mode-tag" id="modeTag">Daily</span>
+      <span class="clip-tag" id="clipTag">1s</span>
+    </div>
+
+    <div class="segments" id="segments"></div>
+
+    <div class="player">
+      <button class="play" id="playBtn" aria-label="Play snippet">
+        <svg viewBox="0 0 24 24" class="ic-play"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24" class="ic-stop"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+      </button>
+      <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+    </div>
+    <p class="status" id="status"></p>
+
+    <div class="hint" id="hint"></div>
+
+    <ol class="rows" id="rows"></ol>
+
+    <div class="guess-box" id="guessBox">
+      <div class="input-wrap">
+        <input id="guessInput" type="text" autocomplete="off" spellcheck="false" placeholder="Search for the song…">
+        <ul class="suggest" id="suggest"></ul>
+      </div>
+      <div class="guess-btns">
+        <button class="btn ghost" id="skipBtn">Skip</button>
+        <button class="btn" id="submitBtn">Guess</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- hidden engines -->
+<div id="ytHost"><div id="ytPlayer"></div></div>
+<div id="scHost"></div>
+
+<!-- RESULT MODAL -->
+<div class="modal" id="resultModal" hidden>
+  <div class="card result">
+    <div class="res-emoji" id="resEmoji">🎉</div>
+    <h2 id="resTitle"></h2>
+    <p class="res-song" id="resSong"></p>
+    <p class="res-artist" id="resArtist"></p>
+    <div class="res-grid" id="resGrid"></div>
+    <div class="res-actions">
+      <button class="btn" id="shareBtn">Copy result</button>
+      <a class="btn ghost" id="listenBtn" target="_blank" rel="noopener">Listen</a>
+      <button class="btn alt" id="againBtn">Play again</button>
+    </div>
+    <p class="meta" id="nextDaily"></p>
+  </div>
+</div>
+
+<!-- STATS MODAL -->
+<div class="modal" id="statsModal" hidden>
+  <div class="card">
+    <button class="x" data-close>✕</button>
+    <h2>Your stats</h2>
+    <div class="stat-row" id="statRow"></div>
+    <h3>Guess spread</h3>
+    <div id="spread"></div>
+  </div>
+</div>
+
+<!-- ADD SONGS MODAL -->
+<div class="modal" id="addModal" hidden>
+  <div class="card wide">
+    <button class="x" data-close>✕</button>
+    <h2>Add songs</h2>
+    <p class="meta left">Paste a YouTube / YouTube Music link or a SoundCloud track link. Songs you add here are saved in this browser. Hit Export to copy them into <code>songs.js</code> so everyone sees them.</p>
+    <form id="addForm" class="add-form">
+      <input id="aTitle" placeholder="Song title" required>
+      <select id="aArtist"></select>
+      <input id="aUrl" placeholder="https://soundcloud.com/… or youtube link" required>
+      <input id="aStart" type="number" min="0" placeholder="Start (sec)" value="0">
+      <button class="btn" type="submit">Add</button>
+    </form>
+    <p class="err" id="addErr"></p>
+    <div class="tools">
+      <h3>Import a YouTube channel</h3>
+      <div class="row-tools"><select id="iArtist"></select><button class="btn alt" id="importBtn" type="button">Import uploads</button></div>
+      <h3>Bulk add (SoundCloud or anything else)</h3>
+      <textarea id="bulk" rows="4" placeholder="One per line:&#10;https://soundcloud.com/cohmatt33/some-track&#10;Title | https://soundcloud.com/..."></textarea>
+      <div class="row-tools"><select id="bArtist"></select><button class="btn alt" id="bulkBtn" type="button">Add all</button></div>
+    </div>
+    <ul class="custom-list" id="customList"></ul>
+    <div class="res-actions">
+      <button class="btn ghost" id="exportBtn">Export for songs.js</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="confetti" id="confetti"></div>
+
+<script src="songs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
