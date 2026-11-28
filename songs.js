@@ -34,7 +34,7 @@ window.CHANNELS = {
   "Yeeter Music": "UCUP3jAjr_Q_kmBWZev3SKrw",
   "Rollerblade647": "UCDbdGaTBQHUEE5Qw2qPugvA",
   "Normal Person Be Like": "UCNVMEY7iI35fh19HPAPwA8g",
-  "785guess": "UCm41n-A9q1VQ2QR31ozP7uA"
+  "785guess": "UCm41n-A9q1VQ2QR31ozP7uA",
   "ridgeman5": "UCGcAmrGdFcE-0vlvA4T0XLw"
 };
 
