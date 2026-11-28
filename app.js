@@ -368,7 +368,7 @@
     $('#playDaily').onclick = () => startGame('daily');
     $('#playEndless').onclick = () => startGame('endless');
     $('#logoBtn').onclick = () => { Audio.stop(); closeModals(); show('home'); meta(); };
-    $('#statsBtn').onclick = openStats; $('#addBtn').onclick = openAdd; $('#settingsBtn').onclick = openSettings;
+    $('#statsBtn').onclick = openStats; $('#addBtn').onclick = openAdd; $('#settingsBtn').onclick = openSettings; $('#creditsBtn').onclick = () => openModal('creditsModal');
     $('#selAll').onclick = () => setAllFilter(true); $('#selNone').onclick = () => setAllFilter(false);
     $('#filterDone').onclick = () => {
       if (![...document.querySelectorAll('#artistFilter input')].some(i => i.checked)) { $('#filterErr').textContent = 'Pick at least one artist.'; return; }
