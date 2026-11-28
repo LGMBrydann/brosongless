@@ -30,14 +30,15 @@ if (!songsFileOk) showSiteError('songs.js has an error (usually a missing comma 
   function parseUrl(url) {
     if (!url) return null;
     try {
-      const u = new URL(url.trim());
-      const h = u.hostname.replace(/^www\.|^m\.|^music\./, '');
+      let raw = url.trim(); if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+      const u = new URL(raw);
+      const h = u.hostname.replace(/\.$/, '').replace(/^www\.|^m\.|^music\./, '');
       if (h === 'youtu.be') return { type: 'yt', id: u.pathname.slice(1) };
       if (h === 'youtube.com') {
         const id = u.searchParams.get('v') || (u.pathname.match(/\/(embed|shorts)\/([\w-]{11})/) || [])[2];
         return id ? { type: 'yt', id } : null;
       }
-      if (h === 'soundcloud.com') return { type: 'sc', url: u.origin + u.pathname };
+      if (h === 'soundcloud.com' && u.pathname.split('/').filter(Boolean).length >= 2) return { type: 'sc', url: 'https://soundcloud.com' + u.pathname };
     } catch {}
     return null;
   }
