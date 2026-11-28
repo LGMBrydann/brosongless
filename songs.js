@@ -109,5 +109,9 @@ window.SONGS = [
 { title: "SynthMan5", artist: "785guess", url: "youtube.com./watch?v=KEY_UAdgriY", start: 0 },
 { title: "PETERMAN", artist: "785guess", url: "youtube.com./watch?v=q7CSQb6xlBs", start: 0 },
 { title: "The One Time", artist: "785guess", url: "youtube.com./watch?v=e06VrZPibog&pp=0gcJCUYIAYcqIYzv", start: 0 },
-{ title: "Lamp", artist: "785guess", url: "youtube.com./watch?v=LTNIf6fxapY", start: 0 }
+{ title: "Lamp", artist: "785guess", url: "youtube.com./watch?v=LTNIf6fxapY", start: 0 },
+{ title: "quick lil song before bed", artist: "ridgeman5", url: "youtube.com./watch?v=fR-OMS7qqVM", start: 0 },
+{ title: "Percussion Construction", artist: "ridgeman5", url: "youtube.com./watch?v=cpB_3uuOWos", start: 0 },
+{ title: "crystal caverns", artist: "ridgeman5", url: "youtube.com./watch?v=xyQvPzb7Rk0", start: 0 },
+{ title: "Strings of Sound", artist: "ridgeman5", url: "youtube.com./watch?v=qeHTO9ZIOHs", start: 0 },
 ];
