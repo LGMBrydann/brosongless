@@ -102,5 +102,15 @@ window.SONGS = [
 { title: "Percussion Construction", artist: "ridgeman5", url: "https://youtube.com./watch?v=cpB_3uuOWos", start: 0 },
 { title: "crystal caverns", artist: "ridgeman5", url: "https://youtube.com./watch?v=xyQvPzb7Rk0", start: 0 },
 { title: "Strings of Sound", artist: "ridgeman5", url: "https://youtube.com./watch?v=qeHTO9ZIOHs", start: 0 },
-{ title: "Stick To It", artist: "Reehan144p", url: "https://youtube.com./watch?v=KcGf0i6GFnE", start: 0 }
+{ title: "Stick To It", artist: "Reehan144p", url: "https://youtube.com./watch?v=KcGf0i6GFnE", start: 0 },
+{ title: "WHAT DA FUH", artist: "dev420k", url: "https://youtube.com./watch?v=Jl_KI6kUrnA", start: 0 },
+{ title: "GIORGOSGIIO BEAT BATTLES TYPA BEAT (BASSBOOSTED)", artist: "dev420k", url: "https://youtube.com./watch?v=WnQuSMMb_RY", start: 0 },
+{ title: "808 mafia", artist: "dev420k", url: "https://youtube.com./watch?v=x55OCJ0NKUA", start: 0 },
+{ title: "dev420k type beat (prod.Rollerblade)", artist: "dev420k", url: "https://youtube.com./watch?v=gH67yqUDtwc", start: 0 },
+{ title: "unc ahh beat 3 clean", artist: "dev420k", url: "https://youtube.com./watch?v=M0jW8nrDZm8", start: 0 },
+{ title: "union 808s x rin tin tin kid", artist: "dev420k", url: "https://youtube.com./watch?v=tMhddB2dLYU", start: 0 },
+{ title: "no visa typa beat", artist: "dev420k", url: "https://youtube.com./watch?v=sYgX7KR94Cg", start: 0 },
+{ title: "what happened to the 808s bruh", artist: "dev420k", url: "https://youtube.com./watch?v=LVDwI-C-X4Q", start: 0 },
+{ title: "DON'T CLICK PLAY PLEASE (Official Audio)", artist: "dev420k", url: "https://youtube.com./watch?v=r89ksVv-iuw", start: 0 },
+{ title: "juan minute by stronkbonk - lil bev version", artist: "dev420k", url: "https://youtube.com./watch?v=896xS8A4KzA", start: 0 }
 ];
